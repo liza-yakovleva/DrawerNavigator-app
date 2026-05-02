@@ -1,29 +1,36 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
+
+import Paragraph from '../components/Paragraph';
+import ScreenLayout from '../components/ScreenLayout';
+import Section from '../components/Section';
 
 export default function HelpScreen() {
   return (
-    <View style={styles.container}>
+    <ScreenLayout>
       <Text style={styles.title}>Help</Text>
-      <Text style={styles.paragraph}>
-        If you have questions about the application, this screen will contain usage instructions and contact details.
-      </Text>
-    </View>
+
+      <Section title="Navigation">
+        <Paragraph>Open the drawer menu using the swipe gesture from the left edge, or by using the header menu button (if enabled).</Paragraph>
+        <Paragraph>Select a section to navigate to the corresponding screen.</Paragraph>
+      </Section>
+
+      <Section title="Troubleshooting">
+        <Paragraph>If the app does not start, make sure dependencies are installed and Expo is running.</Paragraph>
+        <Paragraph>For Android emulator, ensure a device is available before running the app.</Paragraph>
+      </Section>
+
+      <Section title="Contact">
+        <Paragraph>This educational project does not include a support channel. Contact the author in the report if needed.</Paragraph>
+      </Section>
+    </ScreenLayout>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 16,
-  },
   title: {
     fontSize: 22,
     fontWeight: '600',
     marginBottom: 8,
-  },
-  paragraph: {
-    fontSize: 16,
-    lineHeight: 22,
   },
 });

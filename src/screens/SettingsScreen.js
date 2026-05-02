@@ -1,27 +1,39 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import Paragraph from '../components/Paragraph';
+import ScreenLayout from '../components/ScreenLayout';
+import Section from '../components/Section';
+
 export default function SettingsScreen() {
   return (
-    <View style={styles.container}>
+    <ScreenLayout>
       <Text style={styles.title}>Settings</Text>
-      <Text style={styles.paragraph}>Application settings will be placed here.</Text>
-    </View>
+
+      <Section title="General">
+        <Paragraph>Language, notifications and appearance settings can be configured here.</Paragraph>
+      </Section>
+
+      <Section title="Account">
+        <Paragraph>This demo does not use real authentication yet. The logout button will be implemented as a separate step.</Paragraph>
+      </Section>
+
+      <View style={styles.note}>
+        <Paragraph>
+          Note: This screen contains placeholder content that demonstrates layout and component structure.
+        </Paragraph>
+      </View>
+    </ScreenLayout>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 16,
-  },
   title: {
     fontSize: 22,
     fontWeight: '600',
     marginBottom: 8,
   },
-  paragraph: {
-    fontSize: 16,
-    lineHeight: 22,
+  note: {
+    marginTop: 8,
   },
 });
