@@ -1,32 +1,83 @@
 # DrawerNavigator-app
 
-React Native mobile application developed with Expo.
+Мобільний додаток на React Native (Expo), виконаний як залікова робота з дисципліни «Розробка інтерфейсів користувача».
 
-The project is structured in a modular way (navigation, screens, reusable components) to keep the codebase maintainable and easy to scale.
+Репозиторій організовано за модульним підходом (навігація, екрани, компоненти, контекст), щоб код було зручно підтримувати та масштабувати.
 
-## Project Structure
+## Завдання (варіант 9)
+
+Створити додаток з Drawer Navigator, бічним меню з аватаром користувача, пунктами меню (Налаштування, Допомога, Про додаток) та кнопкою виходу з акаунту.
+
+## Реалізовано
+
+- Drawer Navigator з пунктами меню: «Налаштування», «Допомога», «Про додаток»
+- Кастомний drawer-контент із хедером користувача (аватар + ім'я)
+- Кнопка «Вийти» внизу меню з підтвердженням
+- Модульна структура проєкту та перевикористовувані компоненти для екранів
+
+## Технології та бібліотеки
+
+- Expo (SDK 54)
+- React Navigation: `@react-navigation/native`, `@react-navigation/drawer`
+- Пакети, потрібні для навігації: `react-native-gesture-handler`, `react-native-safe-area-context`, `react-native-screens`, `react-native-reanimated`
+
+Примітка: для `react-native-reanimated` увімкнено плагін у `babel.config.js`.
+
+## Архітектура
+
+Основні принципи організації коду:
+
+- `src/navigation` — налаштування навігації та кастомний drawer-контент
+- `src/screens` — екрани застосунку (мінімум логіки, акцент на UI)
+- `src/components` — дрібні повторно використовувані компоненти
+- `src/context` — контекст стану (сесія/вихід з акаунту)
+
+## Структура проєкту
 
 ```
-src/
-  components/    # Reusable components
-  screens/       # Screen components
-  navigation/    # Navigation setup
-  assets/        # Static assets (images, icons, etc.)
+DrawerNavigator-app/
+  App.js
+  index.js
+  babel.config.js
+  assets/
+  docs/
+    screenshots/
+  src/
+    components/
+    context/
+    navigation/
+    screens/
 ```
 
-## How to Run
+## Вимоги для запуску
 
-1. Install dependencies:
+- Node.js (рекомендовано LTS)
+- npm
+- Expo Go на телефоні (для запуску на реальному пристрої) або Android Emulator
+
+## Встановлення та запуск
+
+1. Встановити залежності:
    ```bash
    npm install
    ```
-2. Start the development server:
+
+2. Запустити Expo:
    ```bash
    npm start
    ```
-3. Run on your device or emulator:
+
+3. Запуск на платформі:
    ```bash
    npm run android
    npm run ios
    npm run web
    ```
+
+
+## Нотатки щодо розробки
+
+- Якщо після встановлення залежностей виникають проблеми зі стартом, спробуйте очистити кеш:
+  ```bash
+  npx expo start -c
+  ```
