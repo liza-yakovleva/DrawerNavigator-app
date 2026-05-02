@@ -1,14 +1,14 @@
 import React from 'react';
-import { StyleSheet, Text } from 'react-native';
 
 import Paragraph from '../components/Paragraph';
 import ScreenLayout from '../components/ScreenLayout';
+import ScreenTitle from '../components/ScreenTitle';
 import Section from '../components/Section';
 
 export default function AboutScreen() {
   return (
     <ScreenLayout>
-      <Text style={styles.title}>About</Text>
+      <ScreenTitle>About</ScreenTitle>
 
       <Section title="Project">
         <Paragraph>
@@ -27,11 +27,3 @@ export default function AboutScreen() {
     </ScreenLayout>
   );
 }
-
-const styles = StyleSheet.create({
-  title: {
-    fontSize: 22,
-    fontWeight: '600',
-    marginBottom: 8,
-  },
-});
