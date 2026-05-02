@@ -8,21 +8,21 @@ import Section from '../components/Section';
 export default function AboutScreen() {
   return (
     <ScreenLayout>
-      <ScreenTitle>About</ScreenTitle>
+      <ScreenTitle>Про додаток</ScreenTitle>
 
-      <Section title="Project">
+      <Section title="Проєкт">
         <Paragraph>
-          DrawerNavigator-app is a React Native (Expo) application created as an academic project for the course "User Interface Development".
+          DrawerNavigator-app — мобільний додаток на React Native (Expo), створений як залікова робота з дисципліни "Розробка інтерфейсів користувача".
         </Paragraph>
       </Section>
 
-      <Section title="Features">
-        <Paragraph>Drawer navigation with separate screens for Settings, Help and About.</Paragraph>
-        <Paragraph>Modular structure with reusable UI components.</Paragraph>
+      <Section title="Функціонал">
+        <Paragraph>Бічне меню (Drawer Navigator) з окремими екранами Налаштування, Допомога, Про додаток.</Paragraph>
+        <Paragraph>Модульна структура з перевикористовуваними компонентами.</Paragraph>
       </Section>
 
-      <Section title="Notes">
-        <Paragraph>The application uses placeholder content where a backend or persistent storage is not required by the assignment.</Paragraph>
+      <Section title="Примітки">
+        <Paragraph>Додаток використовує базовий демонстраційний контент там, де завдання не вимагає бекенду або збереження даних.</Paragraph>
       </Section>
     </ScreenLayout>
   );

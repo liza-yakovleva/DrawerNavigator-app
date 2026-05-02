@@ -1,21 +1,23 @@
 import React from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { DrawerContentScrollView, DrawerItem, DrawerItemList } from '@react-navigation/drawer';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import DrawerUserHeader from '../components/DrawerUserHeader';
 import { useSession } from '../context/SessionContext';
 
 export default function CustomDrawerContent(props) {
+  const insets = useSafeAreaInsets();
   const { user, isAuthenticated, logout } = useSession();
-  const name = user?.name ?? 'Guest';
+  const name = user?.name ?? 'Гість';
 
   const handleLogout = () => {
     if (!isAuthenticated) return;
 
-    Alert.alert('Logout', 'Do you want to log out of the account?', [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert('Вихід', 'Ви справді хочете вийти з акаунту?', [
+      { text: 'Скасувати', style: 'cancel' },
       {
-        text: 'Logout',
+        text: 'Вийти',
         style: 'destructive',
         onPress: () => {
           logout();
@@ -27,14 +29,17 @@ export default function CustomDrawerContent(props) {
   };
 
   return (
-    <DrawerContentScrollView {...props} contentContainerStyle={styles.container}>
+    <DrawerContentScrollView
+      {...props}
+      contentContainerStyle={[styles.container, { paddingTop: insets.top }]}>
       <DrawerUserHeader name={name} />
+
       <View style={styles.items}>
         <DrawerItemList {...props} />
       </View>
 
       <View style={styles.footer}>
-        <DrawerItem label="Logout" onPress={handleLogout} disabled={!isAuthenticated} />
+        <DrawerItem label="Вийти" onPress={handleLogout} disabled={!isAuthenticated} />
       </View>
     </DrawerContentScrollView>
   );

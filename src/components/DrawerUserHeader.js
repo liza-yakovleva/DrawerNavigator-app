@@ -13,8 +13,8 @@ export default function DrawerUserHeader({ name }) {
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 16,
-    paddingTop: 24,
-    paddingBottom: 16,
+    paddingTop: 16,
+    paddingBottom: 12,
   },
   avatar: {
     width: 64,

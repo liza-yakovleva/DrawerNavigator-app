@@ -3,7 +3,7 @@ import React, { createContext, useContext, useMemo, useState } from 'react';
 const SessionContext = createContext(null);
 
 export function SessionProvider({ children }) {
-  const [user, setUser] = useState({ name: 'Student' });
+  const [user, setUser] = useState({ name: 'Студент' });
 
   const value = useMemo(() => {
     return {

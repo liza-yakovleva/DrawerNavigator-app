@@ -14,10 +14,34 @@ export default function AppNavigator() {
     <NavigationContainer>
       <Drawer.Navigator
         initialRouteName="Settings"
-        drawerContent={(props) => <CustomDrawerContent {...props} />}>
-        <Drawer.Screen name="Settings" component={SettingsScreen} />
-        <Drawer.Screen name="Help" component={HelpScreen} />
-        <Drawer.Screen name="About" component={AboutScreen} />
+        drawerContent={(props) => <CustomDrawerContent {...props} />}
+        screenOptions={{
+          headerTitleAlign: 'center',
+        }}>
+        <Drawer.Screen
+          name="Settings"
+          component={SettingsScreen}
+          options={{
+            title: 'Налаштування',
+            drawerLabel: 'Налаштування',
+          }}
+        />
+        <Drawer.Screen
+          name="Help"
+          component={HelpScreen}
+          options={{
+            title: 'Допомога',
+            drawerLabel: 'Допомога',
+          }}
+        />
+        <Drawer.Screen
+          name="About"
+          component={AboutScreen}
+          options={{
+            title: 'Про додаток',
+            drawerLabel: 'Про додаток',
+          }}
+        />
       </Drawer.Navigator>
     </NavigationContainer>
   );

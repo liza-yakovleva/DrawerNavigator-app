@@ -8,20 +8,20 @@ import Section from '../components/Section';
 export default function HelpScreen() {
   return (
     <ScreenLayout>
-      <ScreenTitle>Help</ScreenTitle>
+      <ScreenTitle>Допомога</ScreenTitle>
 
-      <Section title="Navigation">
-        <Paragraph>Open the drawer menu using the swipe gesture from the left edge, or by using the header menu button (if enabled).</Paragraph>
-        <Paragraph>Select a section to navigate to the corresponding screen.</Paragraph>
+      <Section title="Навігація">
+        <Paragraph>Відкрийте бічне меню свайпом з лівого краю екрана.</Paragraph>
+        <Paragraph>Оберіть пункт меню для переходу на відповідний екран.</Paragraph>
       </Section>
 
-      <Section title="Troubleshooting">
-        <Paragraph>If the app does not start, make sure dependencies are installed and Expo is running.</Paragraph>
-        <Paragraph>For Android emulator, ensure a device is available before running the app.</Paragraph>
+      <Section title="Проблеми та рішення">
+        <Paragraph>Якщо додаток не запускається, перевірте встановлення залежностей та запуск Expo.</Paragraph>
+        <Paragraph>Для Android-емулятора переконайтесь, що доступний пристрій перед стартом.</Paragraph>
       </Section>
 
-      <Section title="Contact">
-        <Paragraph>This educational project does not include a support channel. Contact the author in the report if needed.</Paragraph>
+      <Section title="Контакти">
+        <Paragraph>Це навчальний проєкт і він не має служби підтримки. За потреби звертайтесь до автора через звіт.</Paragraph>
       </Section>
     </ScreenLayout>
   );

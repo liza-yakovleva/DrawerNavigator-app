@@ -9,19 +9,19 @@ import Section from '../components/Section';
 export default function SettingsScreen() {
   return (
     <ScreenLayout>
-      <ScreenTitle>Settings</ScreenTitle>
+      <ScreenTitle>Налаштування</ScreenTitle>
 
       <Section title="General">
-        <Paragraph>Language, notifications and appearance settings can be configured here.</Paragraph>
+        <Paragraph>Тут можна буде налаштовувати мову, сповіщення та вигляд додатку.</Paragraph>
       </Section>
 
       <Section title="Account">
-        <Paragraph>This demo does not use real authentication. Logout is available from the drawer menu.</Paragraph>
+        <Paragraph>Демонстраційний проєкт без реальної авторизації. Вихід доступний у бічному меню.</Paragraph>
       </Section>
 
       <View style={styles.note}>
         <Paragraph>
-          Note: This screen contains placeholder content that demonstrates layout and component structure.
+          Примітка: екран містить базовий контент для демонстрації структури компонентів.
         </Paragraph>
       </View>
     </ScreenLayout>
