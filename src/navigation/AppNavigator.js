@@ -6,6 +6,7 @@ import SettingsScreen from '../screens/SettingsScreen';
 import HelpScreen from '../screens/HelpScreen';
 import AboutScreen from '../screens/AboutScreen';
 import CustomDrawerContent from './CustomDrawerContent';
+import { theme } from '../theme/theme';
 
 const Drawer = createDrawerNavigator();
 
@@ -17,6 +18,13 @@ export default function AppNavigator() {
         drawerContent={(props) => <CustomDrawerContent {...props} />}
         screenOptions={{
           headerTitleAlign: 'center',
+          headerStyle: { backgroundColor: theme.colors.surface },
+          headerTitleStyle: { color: theme.colors.text, fontWeight: '700' },
+          headerTintColor: theme.colors.primary,
+          sceneContainerStyle: { backgroundColor: theme.colors.background },
+          drawerActiveTintColor: theme.colors.primary,
+          drawerInactiveTintColor: theme.colors.mutedText,
+          drawerLabelStyle: { fontSize: 15 },
         }}>
         <Drawer.Screen
           name="Settings"

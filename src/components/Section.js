@@ -1,6 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { theme } from '../theme/theme';
+
 export default function Section({ title, children }) {
   return (
     <View style={styles.container}>
@@ -12,14 +14,14 @@ export default function Section({ title, children }) {
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: 16,
+    marginBottom: theme.spacing.md,
   },
   title: {
-    fontSize: 18,
-    fontWeight: '600',
-    marginBottom: 8,
+    ...theme.typography.sectionTitle,
+    color: theme.colors.text,
+    marginBottom: theme.spacing.sm,
   },
   body: {
-    gap: 6,
+    gap: theme.spacing.xs,
   },
 });

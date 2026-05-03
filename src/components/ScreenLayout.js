@@ -1,6 +1,8 @@
 import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { theme } from '../theme/theme';
+
 export default function ScreenLayout({ children, scroll = true }) {
   if (!scroll) {
     return <View style={styles.container}>{children}</View>;
@@ -16,6 +18,7 @@ export default function ScreenLayout({ children, scroll = true }) {
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
-    padding: 16,
+    padding: theme.spacing.md,
+    backgroundColor: theme.colors.background,
   },
 });
