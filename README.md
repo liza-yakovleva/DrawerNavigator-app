@@ -12,6 +12,7 @@
 
 - Drawer Navigator з пунктами меню: «Налаштування», «Допомога», «Про додаток»
 - Кастомний drawer-контент із хедером користувача (аватар + ім'я)
+- Можливість змінити ім’я та аватар у «Налаштуваннях» (фото з галереї)
 - Кнопка «Вийти» внизу меню з підтвердженням
 - Модульна структура проєкту та перевикористовувані компоненти для екранів
 
@@ -20,6 +21,7 @@
 - Expo (SDK 54)
 - React Navigation: `@react-navigation/native`, `@react-navigation/drawer`
 - Пакети, потрібні для навігації: `react-native-gesture-handler`, `react-native-safe-area-context`, `react-native-screens`, `react-native-reanimated`
+- Вибір аватара з галереї: `expo-image-picker`
 
 Примітка: для `react-native-reanimated` увімкнено плагін у `babel.config.js`.
 
