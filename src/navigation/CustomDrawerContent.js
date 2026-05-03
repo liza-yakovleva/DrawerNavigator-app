@@ -10,6 +10,8 @@ export default function CustomDrawerContent(props) {
   const insets = useSafeAreaInsets();
   const { user, isAuthenticated, logout } = useSession();
   const name = user?.name ?? 'Гість';
+  const avatarUri = user?.avatarUri ?? null;
+  const subtitle = isAuthenticated ? 'Активний профіль' : 'Гостьовий режим';
 
   const handleLogout = () => {
     if (!isAuthenticated) return;
@@ -32,7 +34,7 @@ export default function CustomDrawerContent(props) {
     <DrawerContentScrollView
       {...props}
       contentContainerStyle={[styles.container, { paddingTop: insets.top }]}>
-      <DrawerUserHeader name={name} />
+      <DrawerUserHeader name={name} subtitle={subtitle} avatarUri={avatarUri} />
 
       <View style={styles.items}>
         <DrawerItemList {...props} />
@@ -51,7 +53,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   items: {
-    paddingTop: 8,
+    paddingTop: 10,
   },
   footer: {
     paddingTop: 8,

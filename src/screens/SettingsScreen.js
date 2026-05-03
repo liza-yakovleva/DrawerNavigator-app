@@ -1,35 +1,265 @@
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Alert, Image, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+
+import * as ImagePicker from 'expo-image-picker';
 
 import Paragraph from '../components/Paragraph';
 import ScreenLayout from '../components/ScreenLayout';
 import ScreenTitle from '../components/ScreenTitle';
 import Section from '../components/Section';
+import Card from '../components/ui/Card';
+import Divider from '../components/ui/Divider';
+import PrimaryButton from '../components/ui/PrimaryButton';
+import Row from '../components/ui/Row';
+import TextField from '../components/ui/TextField';
+import { useSession } from '../context/SessionContext';
+import { theme } from '../theme/theme';
 
 export default function SettingsScreen() {
+  const { user, isAuthenticated, login, logout, setAvatarUri, resetAvatar, setDisplayName } = useSession();
+
+  const initialName = useMemo(() => user?.name ?? 'Студент', [user]);
+  const avatarUri = user?.avatarUri ?? null;
+  const [nameDraft, setNameDraft] = useState(initialName);
+  const [savedHint, setSavedHint] = useState(false);
+
+  const [enableTips, setEnableTips] = useState(true);
+  const [enableHaptics, setEnableHaptics] = useState(true);
+  const [compactLayout, setCompactLayout] = useState(false);
+
+  useEffect(() => {
+    setNameDraft(initialName);
+  }, [initialName]);
+
+  const ensureAuthenticated = () => {
+    if (isAuthenticated) return;
+    const name = String(nameDraft ?? '').trim() ? String(nameDraft ?? '').trim() : 'Студент';
+    login(name);
+  };
+
+  const applyName = () => {
+    if (!isAuthenticated) {
+      login(nameDraft.trim() ? nameDraft.trim() : 'Студент');
+      return;
+    }
+
+    setDisplayName(nameDraft);
+    setSavedHint(true);
+    setTimeout(() => setSavedHint(false), 1200);
+  };
+
+  const pickAvatar = async () => {
+    ensureAuthenticated();
+
+    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!perm.granted) {
+      Alert.alert('Доступ до фото', 'Дозвольте доступ до медіатеки, щоб вибрати аватар.');
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.85,
+    });
+
+    if (result.canceled) return;
+    const uri = result.assets?.[0]?.uri;
+    if (!uri) return;
+
+    setAvatarUri(uri);
+    setSavedHint(true);
+    setTimeout(() => setSavedHint(false), 1200);
+  };
+
+  const confirmLogout = () => {
+    if (!isAuthenticated) return;
+    Alert.alert('Вихід', 'Вийти з профілю?', [
+      { text: 'Скасувати', style: 'cancel' },
+      { text: 'Вийти', style: 'destructive', onPress: logout },
+    ]);
+  };
+
   return (
     <ScreenLayout>
       <ScreenTitle>Налаштування</ScreenTitle>
 
-      <Section title="General">
-        <Paragraph>Тут можна буде налаштовувати мову, сповіщення та вигляд додатку.</Paragraph>
+      <Section title="Профіль">
+        <Card>
+          <View style={styles.avatarRow}>
+            <View style={styles.avatarWrap}>
+              <Image
+                source={avatarUri ? { uri: avatarUri } : require('../../assets/icon.png')}
+                style={styles.avatar}
+              />
+            </View>
+
+            <View style={styles.avatarMeta}>
+              <Text style={styles.avatarTitle}>Аватар у меню</Text>
+              <Text style={styles.avatarSubtitle} numberOfLines={2}>
+                Можна вибрати фото з галереї. Воно відразу зʼявиться у Drawer.
+              </Text>
+
+              <View style={styles.avatarActions}>
+                <PrimaryButton title="Вибрати фото" onPress={pickAvatar} />
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => {
+                    ensureAuthenticated();
+                    resetAvatar();
+                  }}
+                  style={({ pressed }) => [styles.resetLink, pressed && styles.resetLinkPressed]}>
+                  <Text style={styles.resetLinkText}>Скинути на стандартний</Text>
+                </Pressable>
+              </View>
+            </View>
+          </View>
+
+          <TextField
+            label="Ім'я у меню"
+            value={nameDraft}
+            onChangeText={setNameDraft}
+            placeholder="Наприклад: Ліза"
+            helperText={
+              isAuthenticated
+                ? 'Імʼя відобразиться у бічному меню.'
+                : 'Зараз ви як гість — натисніть “Увійти”, щоб увімкнути профіль.'
+            }
+          />
+
+          <View style={styles.actionsRow}>
+            <PrimaryButton
+              title={isAuthenticated ? 'Застосувати' : 'Увійти'}
+              onPress={applyName}
+              disabled={!String(nameDraft ?? '').trim()}
+            />
+
+            {isAuthenticated ? (
+              <View style={styles.secondaryAction}>
+                <PrimaryButton title="Вийти" variant="danger" onPress={confirmLogout} />
+              </View>
+            ) : null}
+          </View>
+
+          {savedHint ? (
+            <View style={styles.savedHint}>
+              <Paragraph>Збережено</Paragraph>
+            </View>
+          ) : null}
+        </Card>
       </Section>
 
-      <Section title="Account">
-        <Paragraph>Демонстраційний проєкт без реальної авторизації. Вихід доступний у бічному меню.</Paragraph>
+      <Section title="Персоналізація">
+        <Card>
+          <Row
+            title="Підказки на екранах"
+            subtitle="Короткі пояснення для користувача"
+            right={<Switch value={enableTips} onValueChange={setEnableTips} />}
+          />
+          <Divider style={styles.divider} />
+          <Row
+            title="Вібровідгук"
+            subtitle="Опція для прикладу (збереження не реалізовано)"
+            right={<Switch value={enableHaptics} onValueChange={setEnableHaptics} />}
+          />
+          <Divider style={styles.divider} />
+          <Row
+            title="Компактний вигляд"
+            subtitle="Менші відступи на екранах"
+            right={<Switch value={compactLayout} onValueChange={setCompactLayout} />}
+          />
+
+          {enableTips ? (
+            <View style={styles.tipBox}>
+              <Paragraph>
+                Порада: меню відкривається свайпом зліва або кнопкою у верхньому хедері.
+              </Paragraph>
+            </View>
+          ) : null}
+        </Card>
       </Section>
 
-      <View style={styles.note}>
-        <Paragraph>
-          Примітка: екран містить базовий контент для демонстрації структури компонентів.
-        </Paragraph>
-      </View>
+      <Section title="Про цей екран">
+        <Card>
+          <Paragraph>
+            Це навчальний проєкт без бекенду. На цьому екрані — приклади налаштувань і робота з локальним станом.
+          </Paragraph>
+        </Card>
+      </Section>
     </ScreenLayout>
   );
 }
 
 const styles = StyleSheet.create({
-  note: {
-    marginTop: 8,
+  avatarRow: {
+    flexDirection: 'row',
+    gap: theme.spacing.md,
+    marginBottom: theme.spacing.md,
+    alignItems: 'flex-start',
+  },
+  avatarWrap: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.colors.surface,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: theme.colors.border,
+  },
+  avatar: {
+    width: 68,
+    height: 68,
+    borderRadius: 34,
+  },
+  avatarMeta: {
+    flex: 1,
+  },
+  avatarTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: theme.colors.text,
+  },
+  avatarSubtitle: {
+    marginTop: 4,
+    fontSize: 13,
+    lineHeight: 18,
+    color: theme.colors.mutedText,
+  },
+  avatarActions: {
+    marginTop: theme.spacing.sm,
+    gap: theme.spacing.xs,
+  },
+  resetLink: {
+    paddingVertical: 8,
+  },
+  resetLinkPressed: {
+    opacity: 0.85,
+  },
+  resetLinkText: {
+    fontSize: 13,
+    color: theme.colors.primary,
+    fontWeight: '600',
+  },
+  actionsRow: {
+    marginTop: theme.spacing.md,
+    gap: theme.spacing.sm,
+  },
+  secondaryAction: {
+    marginTop: theme.spacing.xs,
+  },
+  divider: {
+    marginVertical: theme.spacing.md,
+  },
+  tipBox: {
+    marginTop: theme.spacing.md,
+    paddingTop: theme.spacing.md,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: theme.colors.border,
+  },
+  savedHint: {
+    marginTop: theme.spacing.sm,
+    opacity: 0.8,
   },
 });
