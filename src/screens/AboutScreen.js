@@ -37,17 +37,18 @@ export default function AboutScreen() {
       <Section title="Проєкт">
         <Card>
           <Paragraph>
-            DrawerNavigator-app — навчальний мобільний застосунок на React Native (Expo). Основна ідея — зробити Drawer Navigator з нормальним меню, профілем користувача і охайним інтерфейсом.
+            DrawerNavigator-app — навчальний мобільний застосунок на React Native (Expo). Мета проєкту — реалізувати Drawer Navigator з кастомним бічним меню, профілем користувача (імʼя/аватар) та узгодженим UI (theme + перевикористовувані компоненти).
           </Paragraph>
         </Card>
       </Section>
 
       <Section title="Що реалізовано">
         <Card>
-          <Paragraph>• Бічне меню (Drawer) з переходом між екранами.</Paragraph>
-          <Paragraph>• Профіль у меню: імʼя + аватар (можна змінити в налаштуваннях).</Paragraph>
-          <Paragraph>• Кнопка виходу з підтвердженням.</Paragraph>
-          <Paragraph>• Єдиний стиль (theme) і набір перевикористовуваних UI-компонентів.</Paragraph>
+          <Paragraph>• Drawer-навігація з трьома екранами: Налаштування / Допомога / Про додаток.</Paragraph>
+          <Paragraph>• Кастомний drawer-хедер: аватар + імʼя, а також статус сесії (профіль/гість).</Paragraph>
+          <Paragraph>• Зміна імені та аватара в налаштуваннях (джерело: медіатека пристрою).</Paragraph>
+          <Paragraph>• Вихід із підтвердженням (Alert) та перехід у гостьовий режим.</Paragraph>
+          <Paragraph>• Єдина тема оформлення (theme) та базові UI-компоненти (Card/Row/Button/TextField/Divider).</Paragraph>
         </Card>
       </Section>
 
