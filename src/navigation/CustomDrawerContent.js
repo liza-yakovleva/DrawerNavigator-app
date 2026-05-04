@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import DrawerUserHeader from '../components/DrawerUserHeader';
 import { useSession } from '../context/SessionContext';
+import { theme } from '../theme/theme';
 
 export default function CustomDrawerContent(props) {
   const insets = useSafeAreaInsets();
@@ -41,7 +42,14 @@ export default function CustomDrawerContent(props) {
       </View>
 
       <View style={styles.footer}>
-        <DrawerItem label="Вийти" onPress={handleLogout} disabled={!isAuthenticated} />
+        <DrawerItem
+          label="Вийти"
+          onPress={handleLogout}
+          disabled={!isAuthenticated}
+          inactiveTintColor={isAuthenticated ? theme.colors.surface : theme.colors.mutedText}
+          labelStyle={[styles.logoutLabel, isAuthenticated && styles.logoutLabelEnabled]}
+          style={[styles.logoutItem, isAuthenticated && styles.logoutItemEnabled]}
+        />
       </View>
     </DrawerContentScrollView>
   );
@@ -59,5 +67,18 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     marginTop: 'auto',
     paddingBottom: 8,
+  },
+  logoutItem: {
+    marginHorizontal: theme.spacing.sm,
+    borderRadius: theme.radius.sm,
+  },
+  logoutItemEnabled: {
+    backgroundColor: theme.colors.danger,
+  },
+  logoutLabel: {
+    fontWeight: '700',
+  },
+  logoutLabelEnabled: {
+    color: theme.colors.surface,
   },
 });

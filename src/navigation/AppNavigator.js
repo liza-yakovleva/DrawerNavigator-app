@@ -22,8 +22,11 @@ export default function AppNavigator() {
           headerTitleStyle: { color: theme.colors.text, fontWeight: '700' },
           headerTintColor: theme.colors.primary,
           sceneContainerStyle: { backgroundColor: theme.colors.background },
+          drawerStyle: { backgroundColor: theme.colors.surface },
           drawerActiveTintColor: theme.colors.primary,
           drawerInactiveTintColor: theme.colors.mutedText,
+          drawerActiveBackgroundColor: theme.colors.background,
+          drawerItemStyle: { borderRadius: theme.radius.sm, marginHorizontal: theme.spacing.sm },
           drawerLabelStyle: { fontSize: 15 },
         }}>
         <Drawer.Screen
