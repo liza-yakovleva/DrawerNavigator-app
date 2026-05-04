@@ -13,10 +13,12 @@ import PrimaryButton from '../components/ui/PrimaryButton';
 import Row from '../components/ui/Row';
 import TextField from '../components/ui/TextField';
 import { useSession } from '../context/SessionContext';
+import { useUiPreferences } from '../context/UiPreferencesContext';
 import { theme } from '../theme/theme';
 
 export default function SettingsScreen() {
   const { user, isAuthenticated, login, logout, setAvatarUri, resetAvatar, setDisplayName } = useSession();
+  const { compactLayout, setCompactLayout } = useUiPreferences();
 
   const initialName = useMemo(() => user?.name ?? 'Студент', [user]);
   const avatarUri = user?.avatarUri ?? null;
@@ -25,7 +27,6 @@ export default function SettingsScreen() {
 
   const [enableTips, setEnableTips] = useState(true);
   const [enableHaptics, setEnableHaptics] = useState(true);
-  const [compactLayout, setCompactLayout] = useState(false);
 
   useEffect(() => {
     setNameDraft(initialName);

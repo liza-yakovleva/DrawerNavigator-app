@@ -1,11 +1,15 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useUiPreferences } from '../../context/UiPreferencesContext';
 import { theme } from '../../theme/theme';
 
 export default function Row({ title, subtitle, right, style }) {
+  const { density } = useUiPreferences();
+  const paddingVertical = density === 'compact' ? theme.spacing.xs : theme.spacing.sm;
+
   return (
-    <View style={[styles.container, style]}>
+    <View style={[styles.container, { paddingVertical }, style]}>
       <View style={styles.left}>
         <Text style={styles.title}>{title}</Text>
         {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}

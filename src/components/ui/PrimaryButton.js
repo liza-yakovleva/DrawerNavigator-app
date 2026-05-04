@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
   base: {
     paddingVertical: 12,
     paddingHorizontal: 14,
-    borderRadius: theme.radius.sm,
+    borderRadius: theme.radius.md,
     alignItems: 'center',
   },
   primary: {
