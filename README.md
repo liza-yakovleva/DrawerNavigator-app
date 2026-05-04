@@ -42,8 +42,6 @@ DrawerNavigator-app/
   index.js
   babel.config.js
   assets/
-  docs/
-    screenshots/
   src/
     components/
     context/
@@ -76,10 +74,11 @@ DrawerNavigator-app/
    npm run web
    ```
 
-
 ## Нотатки щодо розробки
 
 - Якщо після встановлення залежностей виникають проблеми зі стартом, спробуйте очистити кеш:
   ```bash
   npx expo start -c
   ```
+
+- Для вибору аватара застосунок запитує доступ до фото (через `expo-image-picker`).
