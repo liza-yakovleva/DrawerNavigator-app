@@ -9,8 +9,8 @@ export function SessionProvider({ children }) {
     return {
       user,
       isAuthenticated: Boolean(user),
-      login(defaultName = 'Студент') {
-        setUser({ name: defaultName, avatarUri: null });
+      login(defaultName = 'Студент', avatarUri = null) {
+        setUser({ name: defaultName, avatarUri: avatarUri ?? null });
       },
       setDisplayName(nextName) {
         const name = String(nextName ?? '').trim();

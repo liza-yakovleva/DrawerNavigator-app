@@ -20,38 +20,56 @@ export default function SettingsScreen() {
   const { user, isAuthenticated, login, logout, setAvatarUri, resetAvatar, setDisplayName } = useSession();
   const { compactLayout, setCompactLayout } = useUiPreferences();
 
-  const initialName = useMemo(() => user?.name ?? 'Студент', [user]);
-  const avatarUri = user?.avatarUri ?? null;
-  const [nameDraft, setNameDraft] = useState(initialName);
+  const currentName = useMemo(() => String(user?.name ?? 'Студент').trim(), [user]);
+  const currentAvatarUri = user?.avatarUri ?? null;
+  const [nameDraft, setNameDraft] = useState(currentName);
+  const [avatarDraftUri, setAvatarDraftUri] = useState(currentAvatarUri);
   const [savedHint, setSavedHint] = useState(false);
 
   const [enableTips, setEnableTips] = useState(true);
   const [enableHaptics, setEnableHaptics] = useState(true);
 
   useEffect(() => {
-    setNameDraft(initialName);
-  }, [initialName]);
+    setNameDraft(currentName);
+    setAvatarDraftUri(currentAvatarUri);
+  }, [currentName, currentAvatarUri]);
 
-  const ensureAuthenticated = () => {
-    if (isAuthenticated) return;
-    const name = String(nameDraft ?? '').trim() ? String(nameDraft ?? '').trim() : 'Студент';
-    login(name);
+  const showSaved = () => {
+    setSavedHint(true);
+    setTimeout(() => setSavedHint(false), 1300);
   };
 
-  const applyName = () => {
+  const draftName = String(nameDraft ?? '').trim();
+  const canSave = Boolean(draftName);
+  const isDirty = draftName !== currentName || avatarDraftUri !== currentAvatarUri;
+
+  const saveProfile = () => {
+    if (!draftName) return;
+
     if (!isAuthenticated) {
-      login(nameDraft.trim() ? nameDraft.trim() : 'Студент');
+      login(draftName, avatarDraftUri ?? null);
+      showSaved();
       return;
     }
 
-    setDisplayName(nameDraft);
-    setSavedHint(true);
-    setTimeout(() => setSavedHint(false), 1200);
+    if (!isDirty) return;
+
+    if (draftName !== currentName) {
+      setDisplayName(draftName);
+    }
+
+    if (avatarDraftUri !== currentAvatarUri) {
+      if (avatarDraftUri) {
+        setAvatarUri(avatarDraftUri);
+      } else {
+        resetAvatar();
+      }
+    }
+
+    showSaved();
   };
 
   const pickAvatar = async () => {
-    ensureAuthenticated();
-
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) {
       Alert.alert('Доступ до фото', 'Дозвольте доступ до медіатеки, щоб вибрати аватар.');
@@ -69,9 +87,7 @@ export default function SettingsScreen() {
     const uri = result.assets?.[0]?.uri;
     if (!uri) return;
 
-    setAvatarUri(uri);
-    setSavedHint(true);
-    setTimeout(() => setSavedHint(false), 1200);
+    setAvatarDraftUri(uri);
   };
 
   const confirmLogout = () => {
@@ -91,7 +107,7 @@ export default function SettingsScreen() {
           <View style={styles.avatarRow}>
             <View style={styles.avatarWrap}>
               <Image
-                source={avatarUri ? { uri: avatarUri } : require('../../assets/icon.png')}
+                source={avatarDraftUri ? { uri: avatarDraftUri } : require('../../assets/icon.png')}
                 style={styles.avatar}
               />
             </View>
@@ -99,7 +115,7 @@ export default function SettingsScreen() {
             <View style={styles.avatarMeta}>
               <Text style={styles.avatarTitle}>Аватар у меню</Text>
               <Text style={styles.avatarSubtitle} numberOfLines={2}>
-                Можна вибрати фото з галереї. Воно відразу зʼявиться у бічному меню.
+                Можна вибрати фото з галереї. Зміни застосуються після натискання “Зберегти”.
               </Text>
 
               <View style={styles.avatarActions}>
@@ -107,8 +123,7 @@ export default function SettingsScreen() {
                 <Pressable
                   accessibilityRole="button"
                   onPress={() => {
-                    ensureAuthenticated();
-                    resetAvatar();
+                    setAvatarDraftUri(null);
                   }}
                   style={({ pressed }) => [styles.resetLink, pressed && styles.resetLinkPressed]}>
                   <Text style={styles.resetLinkText}>Скинути на стандартний</Text>
@@ -124,16 +139,16 @@ export default function SettingsScreen() {
             placeholder="Наприклад: Ліза"
             helperText={
               isAuthenticated
-                ? 'Імʼя відобразиться у бічному меню.'
-                : 'Зараз ви як гість — натисніть “Увійти”, щоб увімкнути профіль.'
+                ? 'Зміни застосуються після натискання “Зберегти”.'
+                : 'Зараз ви в гостьовому режимі — “Зберегти” створить локальний профіль.'
             }
           />
 
           <View style={styles.actionsRow}>
             <PrimaryButton
-              title={isAuthenticated ? 'Застосувати' : 'Увійти'}
-              onPress={applyName}
-              disabled={!String(nameDraft ?? '').trim()}
+              title="Зберегти"
+              onPress={saveProfile}
+              disabled={!canSave || !isDirty}
             />
 
             {isAuthenticated ? (
@@ -145,7 +160,7 @@ export default function SettingsScreen() {
 
           {savedHint ? (
             <View style={styles.savedHint}>
-              <Paragraph>Збережено</Paragraph>
+              <Text style={styles.savedHintText}>Зміни збережено</Text>
             </View>
           ) : null}
         </Card>
@@ -261,6 +276,17 @@ const styles = StyleSheet.create({
   },
   savedHint: {
     marginTop: theme.spacing.sm,
-    opacity: 0.8,
+    paddingVertical: theme.spacing.xs,
+    paddingHorizontal: theme.spacing.sm,
+    borderRadius: theme.radius.sm,
+    backgroundColor: theme.colors.background,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: theme.colors.border,
+  },
+  savedHintText: {
+    fontSize: 13,
+    lineHeight: 18,
+    color: theme.colors.mutedText,
+    fontWeight: '600',
   },
 });
