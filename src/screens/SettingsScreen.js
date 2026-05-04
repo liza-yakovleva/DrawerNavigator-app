@@ -98,7 +98,7 @@ export default function SettingsScreen() {
             <View style={styles.avatarMeta}>
               <Text style={styles.avatarTitle}>Аватар у меню</Text>
               <Text style={styles.avatarSubtitle} numberOfLines={2}>
-                Можна вибрати фото з галереї. Воно відразу зʼявиться у Drawer.
+                Можна вибрати фото з галереї. Воно відразу зʼявиться у бічному меню.
               </Text>
 
               <View style={styles.avatarActions}>

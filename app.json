@@ -12,7 +12,10 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Доступ до фото потрібен, щоб вибрати аватар у бічному меню."
+      }
     },
     "android": {
       "adaptiveIcon": {
